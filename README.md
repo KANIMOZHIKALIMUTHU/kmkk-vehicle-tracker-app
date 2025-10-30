@@ -1,70 +1,67 @@
-# Getting Started with Create React App
+# Vehicle Movement Map Simulation
+Simulate a moving vehicle on an interactive map using React, React-Leaflet, and Tailwind CSS, featuring live coordinates, speed calculation, elapsed time, and play/pause controls.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Project Features
+1. Interactive map using OpenStreetMap + React-Leaflet.
 
-## Available Scripts
+2. Live vehicle movement based on static dummy route data.
 
-In the project directory, you can run:
+3. Route path (polyline) shown in gray, travelled route in red.
 
-### `npm start`
+4. Car marker 🚗 moves step-by-step along the route.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+5. Control panel: Play/Pause/Reset, coordinates, timestamp, speed, and elapsed time.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+6. Fully responsive UI with Tailwind CSS.
 
-### `npm test`
+7. Easy to extend for multiple vehicles or new controls.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation
 
-### `npm run build`
+git clone https://github.com/KANIMOZHIKALIMUTHU/kmkk-vehicle-tracker-app
+cd vehicle-tracker-app
+npm install
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Running Locally
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+npm start
+Opens http://localhost:3000 in your browser.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project Structure
 
-### `npm run eject`
+vehicle-tracker-app/
+├── public/
+│   └── dummy-route.json         # Route points and timestamps
+├── src/
+│   ├── VehicleMap.jsx           # Main map/simulation component
+│   ├── App.jsx                  # App wrapper
+│   └── index.js                 # React entry
+├── index.css                    # Tailwind directives and global styles
+└── package.json
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## How It Works
+1. Loads static route points from public/dummy-route.json.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. Animates the car marker along each point.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+3. Red polyline shows the travelled portion, gray the total path.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. Calculates live speed and elapsed time using timestamps.
 
-## Learn More
+5. UI adapts to browser window size.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Tech Stack
+1. React
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+2. React-Leaflet & Leaflet
 
-### Code Splitting
+3. Tailwind CSS
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+4. OpenStreetMap
 
-### Analyzing the Bundle Size
+## Customization
+1. Change route?
+Edit public/dummy-route.json (first point is start, last is end).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+2. Reverse direction?
+Add .reverse() on route data array as needed.
